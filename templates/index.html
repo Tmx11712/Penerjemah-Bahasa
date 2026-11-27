@@ -283,9 +283,18 @@
               Teks Bahasa Indonesia
             </label>
             <div class="flex items-center gap-1.5">
-              <button id="micBtn" type="button" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-medium transition">
-                <span id="micDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
-                <span id="micLabel">Suara (STT)</span>
+              <button
+                id="micBtn"
+                type="button"
+                title="Input suara Bahasa Indonesia (Speech-to-Text)"
+                aria-label="Input suara Bahasa Indonesia"
+                class="inline-flex items-center justify-center w-8 h-7 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 border border-slate-200 transition"
+              >
+                <svg id="micIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" x2="12" y1="19" y2="22"/>
+                </svg>
               </button>
               <button id="pasteBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Tempel</button>
               <button id="clearBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Bersihkan</button>
@@ -512,13 +521,11 @@
 
     // Speech-to-Text (Web Speech API, id-ID)
     const micBtn = document.getElementById("micBtn");
-    const micDot = document.getElementById("micDot");
-    const micLabel = document.getElementById("micLabel");
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
       micBtn.disabled = true;
-      micBtn.classList.add("opacity-40");
-      micLabel.textContent = "STT tidak didukung";
+      micBtn.classList.add("opacity-40", "cursor-not-allowed");
+      micBtn.title = "Input suara tidak didukung browser ini";
     } else {
       const rec = new SpeechRec();
       rec.lang = "id-ID";
@@ -526,13 +533,14 @@
       let listening = false;
       rec.onstart = () => {
         listening = true;
-        micDot.className = "w-2 h-2 rounded-full bg-rose-600 animate-ping";
-        micLabel.textContent = "Mendengarkan...";
+        micBtn.className = "inline-flex items-center justify-center w-8 h-7 rounded-lg bg-rose-600 text-white border border-rose-600 animate-pulse transition";
+        micBtn.title = "Mendengarkan... klik untuk berhenti";
+        statusEl.textContent = "Mendengarkan suara...";
       };
       rec.onend = () => {
         listening = false;
-        micDot.className = "w-2 h-2 rounded-full bg-rose-500";
-        micLabel.textContent = "Suara (STT)";
+        micBtn.className = "inline-flex items-center justify-center w-8 h-7 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 border border-slate-200 transition";
+        micBtn.title = "Input suara Bahasa Indonesia (Speech-to-Text)";
       };
       rec.onresult = (e) => {
         sourceEl.value = e.results[0][0].transcript;

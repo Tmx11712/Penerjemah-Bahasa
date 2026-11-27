@@ -4,38 +4,77 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JawaNMT — Sistem Penerjemah Bahasa Indonesia ke Bahasa Jawa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(37, 99, 235, 0.14)',
+            card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -10px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .hero-grid {
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.14), transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(79, 70, 229, 0.09), transparent 45%),
+        radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
   <!-- Navbar -->
-  <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="#beranda" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
-          JN
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+          </svg>
         </div>
         <div class="leading-tight">
-          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+          <div class="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight flex items-center gap-2">
             JawaNMT
-            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-600 border border-blue-100">PROTOTIPE</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/70">mT5-small</span>
           </div>
-          <div class="text-[11px] text-slate-500">mT5-small • Indonesia ke Bahasa Jawa</div>
+          <div class="text-[11px] text-slate-500">Neural Machine Translation • ID → JV</div>
         </div>
       </a>
 
-      <div class="hidden md:flex items-center gap-6 text-sm text-slate-600">
-        <a href="#beranda" class="hover:text-blue-600 transition">Beranda</a>
-        <a href="#teknologi" class="hover:text-blue-600 transition">Teknologi</a>
-        <a href="#fitur" class="hover:text-blue-600 transition">Fitur</a>
-        <a href="#translasi" class="hover:text-blue-600 transition font-medium text-blue-600">Translasi Langsung</a>
+      <div class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <a href="#beranda" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100/80 transition">Beranda</a>
+        <a href="#translasi" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100/80 transition">Translasi</a>
+        <a href="#teknologi" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100/80 transition">Arsitektur</a>
+        <a href="#fitur" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100/80 transition">Fitur</a>
       </div>
 
-      <div class="flex items-center gap-3">
-        <span id="navStatus" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      <div class="flex items-center gap-2.5">
+        <span id="navStatus" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           Model Siap
         </span>
-        <a href="#translasi" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+        <a href="#translasi" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
           Mulai Terjemahkan
         </a>
       </div>
@@ -43,261 +82,167 @@
   </nav>
 
   <!-- Hero -->
-  <header id="beranda" class="bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4 py-16 text-center">
-      <span class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
-        Multilingual Neural Machine Translation (mT5 Seq2Seq)
-      </span>
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-5 leading-tight">
+  <header id="beranda" class="hero-grid border-b border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-16 text-center">
+      <div class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white/90 text-blue-700 border border-blue-200/80 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+        Multilingual Neural Machine Translation • Sequence-to-Sequence
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-[56px] font-extrabold tracking-tight text-slate-900 mt-6 leading-[1.12]">
         Penerjemahan Cerdas<br />
-        Bahasa Indonesia ke <span class="text-blue-600">Bahasa Jawa</span>
+        Bahasa Indonesia ke
+        <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 bg-clip-text text-transparent">Bahasa Jawa</span>
       </h1>
-      <p class="max-w-2xl mx-auto text-slate-600 mt-4 text-base sm:text-lg">
-        Prototipe penerjemah berbasis kecerdasan buatan Sequence-to-Sequence (<code class="text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded text-sm">google/mt5-small</code>) dengan decoding Beam Search, evaluasi SacreBLEU, serta dukungan input suara (Speech-to-Text) &amp; sintesis suara.
+
+      <p class="max-w-2xl mx-auto text-slate-600 mt-5 text-base sm:text-lg leading-relaxed">
+        Prototipe penerjemah berbasis Transformer (<code class="font-mono text-[13px] text-blue-700 bg-blue-50/90 border border-blue-100 px-1.5 py-0.5 rounded-md">google/mt5-small</code>) dengan decoding Beam Search, evaluasi SacreBLEU, input suara, dan sintesis suara lokal.
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
-        <a href="#translasi" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
-          Coba Translasi Sekarang
+        <a href="#translasi" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-soft transition hover:-translate-y-0.5">
+          <span>Coba Translasi Sekarang</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
-        <a href="#teknologi" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold border border-slate-300 transition">
-          Lihat Spesifikasi Model
+        <a href="#teknologi" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold border border-slate-300/80 shadow-sm transition hover:-translate-y-0.5">
+          <span>Lihat Spesifikasi Model</span>
         </a>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <div class="text-2xl font-extrabold text-blue-600" id="statCorpus">1.000</div>
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">Pasang Kalimat</div>
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 mt-12">
+        <div class="bg-white/95 border border-slate-200/80 rounded-2xl p-5 shadow-card text-left">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Korpus Paralel</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" id="statCorpus">1.000</div>
+          <div class="text-xs text-slate-500 mt-0.5">Pasang kalimat NusaX</div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <div class="text-2xl font-extrabold text-blue-600">250.112</div>
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">SentencePiece Vocab</div>
+        <div class="bg-white/95 border border-slate-200/80 rounded-2xl p-5 shadow-card text-left">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Vocabulary</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">250.112</div>
+          <div class="text-xs text-slate-500 mt-0.5">Subword SentencePiece</div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <div class="text-2xl font-extrabold text-blue-600">mT5-small</div>
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">Encoder-Decoder</div>
+        <div class="bg-white/95 border border-slate-200/80 rounded-2xl p-5 shadow-card text-left">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Arsitektur</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">mT5-small</div>
+          <div class="text-xs text-slate-500 mt-0.5">8 Enc / 8 Dec Layers</div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <div class="text-2xl font-extrabold text-emerald-600" id="statBleu">—</div>
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">Skor SacreBLEU</div>
+        <div class="bg-white/95 border border-emerald-200/80 rounded-2xl p-5 shadow-card text-left">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Test SacreBLEU</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1" id="statBleu">—</div>
+          <div class="text-xs text-slate-500 mt-0.5">Beam Search (3 beams)</div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Teknologi & Spesifikasi -->
-  <section id="teknologi" class="max-w-6xl mx-auto px-4 py-16">
-    <div class="text-center max-w-2xl mx-auto">
-      <div class="text-xs font-bold uppercase tracking-widest text-blue-600">Spesifikasi Arsitektur Model</div>
-      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Teknologi Deep Learning Sequence-to-Sequence</h2>
-      <p class="text-slate-600 text-sm mt-2">
-        Arsitektur Transformer multilingual yang di-fine-tune pada korpus paralel NusaX Indonesia–Jawa dengan Prefix Conditioning.
+  <!-- Workspace Inferensi Langsung (Prominent!) -->
+  <section id="translasi" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-blue-600">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Workspace Inferensi Langsung
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight">Area Prediksi &amp; Penerjemahan Model</h2>
+      </div>
+      <p class="text-sm text-slate-500 max-w-md">
+        Ketik kalimat Bahasa Indonesia, pilih sampel uji, atau gunakan mikrofon untuk menerjemahkan secara langsung.
       </p>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
-      <div class="bg-white border border-slate-200 rounded-2xl p-5">
-        <div class="text-xs font-bold text-blue-600 mb-2">01</div>
-        <h3 class="font-bold text-slate-900">Multilingual T5</h3>
-        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Pre-trained <code class="text-slate-800">google/mt5-small</code> (~300M parameter) untuk representasi lintas bahasa Indonesia–Jawa.</p>
-      </div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-5">
-        <div class="text-xs font-bold text-blue-600 mb-2">02</div>
-        <h3 class="font-bold text-slate-900">Prefix Conditioning</h3>
-        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Prompt <code class="text-slate-800">translate id to jv:</code> yang mudah diperluas ke bahasa daerah lain seperti Bahasa Aceh.</p>
-      </div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-5">
-        <div class="text-xs font-bold text-blue-600 mb-2">03</div>
-        <h3 class="font-bold text-slate-900">SentencePiece Tokenizer</h3>
-        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Subword vocabulary 250.112 token dengan panjang maksimum 64 token untuk meminimalkan Out-of-Vocabulary.</p>
-      </div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-5">
-        <div class="text-xs font-bold text-blue-600 mb-2">04</div>
-        <h3 class="font-bold text-slate-900">Adafactor Optimizer</h3>
-        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Efisien memori VRAM dengan LR 1e-3, gradient accumulation, clipping 1.0, dan presisi BF16.</p>
-      </div>
-    </div>
-
-    <!-- Checkpoint Spec + Loss Curve -->
-    <div class="grid lg:grid-cols-12 gap-5 mt-6">
-      <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6">
-        <h3 class="font-bold text-slate-900 text-base mb-4">Spesifikasi Teknis Checkpoint Model</h3>
-        <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-xs">
-          <div class="flex justify-between py-2 border-b border-slate-100">
-            <span class="text-slate-500">Model Architecture</span>
-            <span class="font-mono font-semibold text-slate-800">MT5ForConditionalGeneration</span>
-          </div>
-          <div class="flex justify-between py-2 border-b border-slate-100">
-            <span class="text-slate-500">Base Pretrained</span>
-            <span class="font-mono font-semibold text-blue-700">google/mt5-small</span>
-          </div>
-          <div class="flex justify-between py-2 border-b border-slate-100">
-            <span class="text-slate-500">Encoder / Decoder</span>
-            <span class="font-semibold text-slate-800">8 / 8 Layers</span>
-          </div>
-          <div class="flex justify-between py-2 border-b border-slate-100">
-            <span class="text-slate-500">Attention Heads / d_model</span>
-            <span class="font-semibold text-slate-800">6 Heads / 512</span>
-          </div>
-          <div class="flex justify-between py-2 border-b border-slate-100">
-            <span class="text-slate-500">Split Data (80:10:10)</span>
-            <span class="font-semibold text-slate-800" id="specSplit">800 / 100 / 100</span>
-          </div>
-          <div class="flex justify-between py-2 border-b border-slate-100">
-            <span class="text-slate-500">Akselerator Training</span>
-            <span class="font-semibold text-slate-800" id="specDevice">—</span>
-          </div>
+    <div class="bg-white border border-slate-200/90 rounded-3xl shadow-soft overflow-hidden">
+      <!-- Studio Top Bar -->
+      <div class="px-5 py-3.5 bg-slate-50/90 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+        <!-- Language Direction Pill -->
+        <div class="inline-flex items-center gap-2.5 bg-white border border-slate-200 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Bahasa Indonesia
+          </span>
+          <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span class="inline-flex items-center gap-1.5 text-blue-700">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            Bahasa Jawa
+          </span>
         </div>
 
-        <div class="mt-5 p-4 rounded-xl bg-blue-50/70 border border-blue-100 flex items-center justify-between">
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Evaluasi Kuantitatif Test Set</div>
-            <div class="text-xs text-slate-600 mt-0.5">Beam Search (3 beams, repetition penalty 1.3, no-repeat 2-gram)</div>
+        <!-- Decoding Segmented Control & History -->
+        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+          <div class="inline-flex p-0.5 rounded-xl bg-slate-200/70 border border-slate-200" role="group" aria-label="Strategi Decoding">
+            <button id="modeBeam" type="button" data-decoding="beam" class="px-3 py-1 rounded-[10px] font-semibold bg-white text-blue-700 shadow-sm transition">
+              Beam Search
+            </button>
+            <button id="modeGreedy" type="button" data-decoding="greedy" class="px-3 py-1 rounded-[10px] font-medium text-slate-600 hover:text-slate-900 transition">
+              Greedy
+            </button>
           </div>
-          <div class="text-right">
-            <div class="text-2xl font-extrabold text-blue-700" id="specBleu">—</div>
-            <div class="text-[11px] text-slate-500">SacreBLEU</div>
-          </div>
-        </div>
-      </div>
 
-      <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="font-bold text-slate-900 text-base">Kurva Konvergensi Loss</h3>
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Konvergen</span>
-        </div>
-        <p class="text-xs text-slate-500 mb-3">Cross-Entropy Loss (Train vs Validation) per epoch.</p>
-        <div class="flex-1 flex items-center justify-center bg-slate-50 border border-slate-100 rounded-xl p-2 min-h-[170px]">
-          <svg id="lossSvg" viewBox="0 0 360 155" class="w-full h-40"></svg>
-        </div>
-        <div class="grid grid-cols-3 gap-2 mt-3 text-xs">
-          <div class="bg-slate-50 rounded-lg p-2 text-center border border-slate-100">
-            <div class="text-slate-500 text-[10px]">Train Awal</div>
-            <div class="font-mono font-bold text-slate-800" id="lossStart">—</div>
-          </div>
-          <div class="bg-slate-50 rounded-lg p-2 text-center border border-slate-100">
-            <div class="text-slate-500 text-[10px]">Train Akhir</div>
-            <div class="font-mono font-bold text-blue-600" id="lossEnd">—</div>
-          </div>
-          <div class="bg-slate-50 rounded-lg p-2 text-center border border-slate-100">
-            <div class="text-slate-500 text-[10px]">Best Val Loss</div>
-            <div class="font-mono font-bold text-emerald-600" id="lossBest">—</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Fitur -->
-  <section id="fitur" class="bg-white border-y border-slate-200/80 py-14">
-    <div class="max-w-6xl mx-auto px-4">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <div class="text-xs font-bold uppercase tracking-widest text-blue-600">Fitur-Fitur Utama</div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Dirancang untuk Kebutuhan Komprehensif</h2>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
-        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
-          <h3 class="font-bold text-slate-900">Translasi NMT Langsung</h3>
-          <p class="text-xs text-slate-600 mt-1">Menerjemahkan kalimat Bahasa Indonesia ke Bahasa Jawa secara neural melalui endpoint <code class="text-blue-700">/api/translate</code>.</p>
-        </div>
-        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
-          <h3 class="font-bold text-slate-900">Decoding Fleksibel</h3>
-          <p class="text-xs text-slate-600 mt-1">Pilih antara <strong>Beam Search</strong> (kualitas tata bahasa optimal) atau <strong>Greedy Search</strong> (latensi tercepat).</p>
-        </div>
-        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
-          <h3 class="font-bold text-slate-900">Input Suara (STT) &amp; TTS</h3>
-          <p class="text-xs text-slate-600 mt-1">Rekam suara Bahasa Indonesia langsung via Web Speech API dan dengarkan hasil bacaan suara.</p>
-        </div>
-        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
-          <h3 class="font-bold text-slate-900">Salin Cepat Satu Sentuhan</h3>
-          <p class="text-xs text-slate-600 mt-1">Hasil terjemahan dapat langsung disalin ke clipboard dengan notifikasi instan.</p>
-        </div>
-        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
-          <h3 class="font-bold text-slate-900">Riwayat Lokal</h3>
-          <p class="text-xs text-slate-600 mt-1">Menyimpan histori terjemahan secara lokal di browser untuk akses ulang kapan saja.</p>
-        </div>
-        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
-          <h3 class="font-bold text-slate-900">Bank Sampel Terkurasi</h3>
-          <p class="text-xs text-slate-600 mt-1">Preset contoh kalimat siap klik untuk menguji kualitas terjemahan secara instan.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Workspace Inferensi Langsung -->
-  <section id="translasi" class="max-w-6xl mx-auto px-4 py-16">
-    <div class="text-center max-w-2xl mx-auto mb-8">
-      <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
-        Workspace Inferensi Langsung
-      </span>
-      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Area Prediksi &amp; Penerjemahan Model</h2>
-      <p class="text-slate-600 text-sm mt-1">
-        Ketik atau ucapkan kalimat Bahasa Indonesia untuk diterjemahkan ke Bahasa Jawa oleh model mT5-small.
-      </p>
-    </div>
-
-    <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
-      <!-- Toolbar -->
-      <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <div class="inline-flex items-center gap-2 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl">
-          Indonesia → Jawa (Umum / NusaX)
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <label class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-slate-600">
-            <span>Decoding:</span>
-            <select id="decodingSelect" class="font-semibold text-slate-800 focus:outline-none bg-transparent">
-              <option value="beam" selected>Beam Search (3)</option>
-              <option value="greedy">Greedy Search</option>
-            </select>
-          </label>
-          <button id="historyToggle" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium transition">
-            Riwayat (<span id="historyCount">0</span>)
+          <button id="historyToggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold transition">
+            <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Riwayat</span>
+            <span id="historyCount" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-100 text-slate-600 font-bold">0</span>
           </button>
         </div>
       </div>
 
       <!-- History Drawer -->
-      <div id="historyPanel" class="hidden px-5 py-4 bg-blue-50/40 border-b border-slate-200">
-        <div class="flex items-center justify-between mb-2">
+      <div id="historyPanel" class="hidden px-5 py-4 bg-blue-50/40 border-b border-slate-200/80">
+        <div class="flex items-center justify-between mb-2.5">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Riwayat Translasi Lokal</span>
-          <button id="clearHistoryBtn" type="button" class="text-xs text-rose-600 hover:underline">Hapus Semua</button>
+          <button id="clearHistoryBtn" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700">Hapus Semua</button>
         </div>
-        <div id="historyList" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+        <div id="historyList" class="grid sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto text-xs"></div>
       </div>
 
-      <!-- Sample Cards -->
+      <!-- Curated Presets -->
       <div class="px-5 pt-5">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">
-          Pilih Sampel Uji Terkurasi (Klik untuk langsung terjemahkan)
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+          Sampel Uji Terkurasi — klik untuk langsung menerjemahkan
         </div>
         <div id="presets" class="grid md:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- 2-Column Translator -->
+      <!-- Dual Translator Canvas -->
       <div class="grid lg:grid-cols-2 gap-5 p-5">
-        <!-- Input -->
-        <div class="flex flex-col">
-          <div class="flex items-center justify-between mb-2">
-            <label for="sourceText" class="text-xs font-bold uppercase tracking-wider text-slate-600">
-              Teks Bahasa Indonesia
+        <!-- Input Box -->
+        <div class="rounded-2xl border border-slate-200 bg-white focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/10 transition flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+            <label for="sourceText" class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Masukan Teks
             </label>
             <div class="flex items-center gap-1.5">
               <button
                 id="micBtn"
                 type="button"
-                title="Input suara Bahasa Indonesia (Speech-to-Text)"
+                title="Input suara Bahasa Indonesia"
                 aria-label="Input suara Bahasa Indonesia"
-                class="inline-flex items-center justify-center w-8 h-7 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 border border-slate-200 transition"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 transition"
               >
-                <svg id="micIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
                   <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
                   <line x1="12" x2="12" y1="19" y2="22"/>
                 </svg>
               </button>
-              <button id="pasteBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Tempel</button>
-              <button id="clearBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Bersihkan</button>
+              <button
+                id="pasteBtn"
+                type="button"
+                title="Tempel dari clipboard"
+                aria-label="Tempel teks"
+                class="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-600 text-xs font-medium transition"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span>Tempel</span>
+              </button>
+              <button
+                id="clearBtn"
+                type="button"
+                title="Bersihkan masukan"
+                aria-label="Bersihkan masukan"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-500 transition"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
             </div>
           </div>
 
@@ -305,66 +250,263 @@
             id="sourceText"
             rows="6"
             maxlength="500"
-            placeholder="Ketik atau ucapkan kalimat Bahasa Indonesia di sini... Contoh: Makanannya enak banget dan harganya murah."
-            class="w-full flex-1 rounded-2xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none p-4 text-sm text-slate-800 placeholder-slate-400 resize-none"
+            placeholder="Ketik kalimat Bahasa Indonesia di sini, atau klik ikon mikrofon untuk berbicara..."
+            class="w-full flex-1 p-4 text-[15px] leading-relaxed text-slate-800 placeholder-slate-400 bg-transparent focus:outline-none resize-none"
           ></textarea>
 
-          <div class="flex items-center justify-between mt-3">
+          <div class="px-4 py-3 bg-slate-50/70 border-t border-slate-100 rounded-b-2xl flex items-center justify-between gap-2">
             <span class="text-xs text-slate-500">
-              <span id="charCount">0 / 500 karakter</span> • <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[10px]">Ctrl+Enter</kbd>
+              <span id="charCount" class="font-mono">0/500</span>
+              <span class="hidden sm:inline text-slate-400 ml-2">• <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] text-slate-600 font-mono">Ctrl+Enter</kbd></span>
             </span>
             <button
               id="translateBtn"
               type="button"
-              class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold shadow-sm transition"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
             >
-              Terjemahkan Sekarang →
+              <span id="btnLabel">Terjemahkan</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
           </div>
         </div>
 
-        <!-- Output -->
-        <div class="flex flex-col">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">
-              Hasil Terjemahan Model
-            </span>
-            <span id="outputMeta" class="text-xs text-slate-500"></span>
+        <!-- Output Box -->
+        <div class="rounded-2xl border border-blue-200/80 bg-gradient-to-b from-blue-50/40 to-slate-50/70 flex flex-col min-h-[250px]">
+          <div class="px-4 py-3 border-b border-blue-100/80 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-blue-600 text-white">
+                Hasil Jawa
+              </span>
+              <span id="outputMeta" class="text-xs text-slate-500 font-medium"></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button
+                id="ttsBtn"
+                type="button"
+                title="Dengarkan hasil terjemahan"
+                aria-label="Dengarkan hasil terjemahan"
+                class="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white hover:bg-blue-50 hover:text-blue-700 border border-slate-200 text-slate-600 text-xs font-medium transition"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span>Dengar</span>
+              </button>
+              <button
+                id="copyBtn"
+                type="button"
+                title="Salin hasil terjemahan"
+                aria-label="Salin hasil terjemahan"
+                class="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white hover:bg-blue-50 hover:text-blue-700 border border-slate-200 text-slate-600 text-xs font-medium transition"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Salin</span>
+              </button>
+            </div>
           </div>
 
-          <div class="flex-1 rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between min-h-[185px]">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-600 text-white">
-                  Bahasa Jawa
-                </span>
-                <div class="flex items-center gap-1.5">
-                  <button id="ttsBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 transition">Dengarkan</button>
-                  <button id="copyBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 transition">Salin</button>
+          <div class="flex-1 p-4 flex flex-col justify-center">
+            <div id="outputSkeleton" class="hidden space-y-2.5">
+              <div class="h-4 w-11/12 rounded-md skeleton"></div>
+              <div class="h-4 w-4/5 rounded-md skeleton"></div>
+              <div class="h-4 w-2/3 rounded-md skeleton"></div>
+            </div>
+            <div id="outputBox" class="text-[16px] font-medium text-slate-900 whitespace-pre-wrap leading-relaxed">
+              <div class="text-center py-6">
+                <div class="w-10 h-10 mx-auto rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-400 mb-2.5 shadow-sm">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
                 </div>
-              </div>
-              <div id="outputBox" class="text-base font-medium text-slate-900 whitespace-pre-wrap leading-relaxed">
-                <span class="text-slate-400 font-normal text-sm">Hasil terjemahan akan tampil di sini setelah Anda menekan tombol "Terjemahkan Sekarang".</span>
+                <p class="text-sm text-slate-400 font-normal">Hasil terjemahan Bahasa Jawa akan muncul di sini.</p>
               </div>
             </div>
-            <div class="pt-3 mt-4 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
-              <span id="statusText">Siap menerima masukan</span>
-              <span id="latencyText"></span>
-            </div>
+          </div>
+
+          <div class="px-4 py-3 bg-white/70 border-t border-blue-100/80 rounded-b-2xl flex items-center justify-between text-[11px] text-slate-500">
+            <span id="statusText" class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Siap menerima masukan
+            </span>
+            <span id="latencyText" class="font-mono font-semibold text-blue-700"></span>
           </div>
         </div>
       </div>
 
-      <!-- Footer bar -->
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-        <span>Model: <strong class="text-slate-700">mT5-small Seq2Seq</strong> • Checkpoint: <code class="text-blue-700" id="footerCkpt">model/jawanmt-mt5-small</code></span>
-        <span>Akselerasi Komputasi: <strong class="text-slate-700" id="footerDevice">—</strong></span>
+      <!-- Studio Footer -->
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>Model: <strong class="text-slate-700">mT5-small Seq2Seq</strong> • Checkpoint: <code class="font-mono text-blue-700" id="footerCkpt">model/jawanmt-mt5-small</code></span>
+        <span>Akselerator: <strong class="text-slate-700" id="footerDevice">—</strong></span>
       </div>
     </div>
   </section>
 
+  <!-- Teknologi & Spesifikasi -->
+  <section id="teknologi" class="bg-white border-y border-slate-200/80 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="text-xs font-bold uppercase tracking-widest text-blue-600">Spesifikasi Arsitektur Model</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">Deep Learning Sequence-to-Sequence</h2>
+        <p class="text-slate-500 text-sm mt-2">
+          Arsitektur Transformer multilingual yang di-fine-tune pada korpus paralel NusaX Indonesia–Jawa dengan Prefix Conditioning.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+        <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-5 hover:bg-white hover:shadow-card transition">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-mono text-xs font-bold flex items-center justify-center mb-3">01</div>
+          <h3 class="font-bold text-slate-900 text-sm">Multilingual T5</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Pre-trained <code class="font-mono text-slate-800">google/mt5-small</code> (~300M parameter) untuk transfer learning lintas bahasa.</p>
+        </div>
+        <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-5 hover:bg-white hover:shadow-card transition">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-mono text-xs font-bold flex items-center justify-center mb-3">02</div>
+          <h3 class="font-bold text-slate-900 text-sm">Prefix Conditioning</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Prompt <code class="font-mono text-slate-800">translate id to jv:</code> yang siap diadaptasi ke bahasa daerah lain seperti Bahasa Gayo.</p>
+        </div>
+        <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-5 hover:bg-white hover:shadow-card transition">
+          <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 font-mono text-xs font-bold flex items-center justify-center mb-3">03</div>
+          <h3 class="font-bold text-slate-900 text-sm">SentencePiece</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Tokenisasi subword 250.112 token unik (max 64 token) untuk menekan error Out-of-Vocabulary.</p>
+        </div>
+        <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-5 hover:bg-white hover:shadow-card transition">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 font-mono text-xs font-bold flex items-center justify-center mb-3">04</div>
+          <h3 class="font-bold text-slate-900 text-sm">Adafactor + BF16</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Optimisasi efisien memori (LR 1e-3, grad clipping 1.0) untuk konvergensi loss yang stabil.</p>
+        </div>
+      </div>
+
+      <!-- Checkpoint Spec + Loss Curve -->
+      <div class="grid lg:grid-cols-12 gap-5 mt-6">
+        <div class="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-6 shadow-card">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-slate-900 text-base">Spesifikasi Teknis Checkpoint</h3>
+            <span class="text-[11px] font-mono font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100">SafeTensors</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-xs">
+            <div class="flex justify-between py-2.5 border-b border-slate-100">
+              <span class="text-slate-500">Arsitektur</span>
+              <span class="font-mono font-semibold text-slate-800">MT5Seq2SeqLM</span>
+            </div>
+            <div class="flex justify-between py-2.5 border-b border-slate-100">
+              <span class="text-slate-500">Base Model</span>
+              <span class="font-mono font-semibold text-blue-700">google/mt5-small</span>
+            </div>
+            <div class="flex justify-between py-2.5 border-b border-slate-100">
+              <span class="text-slate-500">Encoder / Decoder</span>
+              <span class="font-semibold text-slate-800">8 / 8 Layers</span>
+            </div>
+            <div class="flex justify-between py-2.5 border-b border-slate-100">
+              <span class="text-slate-500">Heads / d_model</span>
+              <span class="font-semibold text-slate-800">6 Heads / 512</span>
+            </div>
+            <div class="flex justify-between py-2.5 border-b border-slate-100">
+              <span class="text-slate-500">Partisi (80:10:10)</span>
+              <span class="font-mono font-semibold text-slate-800" id="specSplit">800 / 100 / 100</span>
+            </div>
+            <div class="flex justify-between py-2.5 border-b border-slate-100">
+              <span class="text-slate-500">GPU Training</span>
+              <span class="font-semibold text-slate-800 text-right" id="specDevice">—</span>
+            </div>
+          </div>
+
+          <div class="mt-5 p-4 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50/70 border border-blue-100 flex items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Evaluasi Test Set Independen</div>
+              <div class="text-xs text-slate-600 mt-0.5">Beam Search (3 beams • repetition penalty 1.3 • no-repeat 2-gram)</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-3xl font-extrabold text-blue-700 font-mono" id="specBleu">—</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">SacreBLEU</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl p-6 shadow-card flex flex-col">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-bold text-slate-900 text-base">Kurva Konvergensi Loss</h3>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Konvergen</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Cross-Entropy Loss (Train vs Validation) sepanjang 20 epoch.</p>
+          <div class="flex-1 flex items-center justify-center bg-slate-50/80 border border-slate-100 rounded-xl p-3 min-h-[175px]">
+            <svg id="lossSvg" viewBox="0 0 360 160" class="w-full h-40"></svg>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 mt-3 text-xs">
+            <div class="bg-slate-50 rounded-xl p-2.5 text-center border border-slate-100">
+              <div class="text-slate-500 text-[10px] font-medium">Train Awal</div>
+              <div class="font-mono font-bold text-slate-800 mt-0.5" id="lossStart">—</div>
+            </div>
+            <div class="bg-blue-50/60 rounded-xl p-2.5 text-center border border-blue-100">
+              <div class="text-blue-600 text-[10px] font-medium">Train Akhir</div>
+              <div class="font-mono font-bold text-blue-700 mt-0.5" id="lossEnd">—</div>
+            </div>
+            <div class="bg-emerald-50/70 rounded-xl p-2.5 text-center border border-emerald-100">
+              <div class="text-emerald-700 text-[10px] font-medium">Best Val</div>
+              <div class="font-mono font-bold text-emerald-700 mt-0.5" id="lossBest">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fitur -->
+  <section id="fitur" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <div class="text-xs font-bold uppercase tracking-widest text-blue-600">Kapabilitas Sistem</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 tracking-tight">Dirancang untuk Pengujian &amp; Demo Web</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-card hover:-translate-y-0.5 transition">
+        <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-sm">REST API Translasi</h3>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Endpoint <code class="font-mono text-blue-700">POST /api/translate</code> berbasis Flask 3.0 dengan validasi input dan pengukuran latensi.</p>
+      </div>
+      <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-card hover:-translate-y-0.5 transition">
+        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-sm">Decoding Fleksibel</h3>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Bandingkan langsung kualitas <strong>Beam Search</strong> dan kecepatan <strong>Greedy Search</strong> dari toolbar.</p>
+      </div>
+      <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-card hover:-translate-y-0.5 transition">
+        <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-sm">Speech-to-Text &amp; TTS</h3>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Rekam suara Bahasa Indonesia via ikon mikrofon dan putar ulang pelafalan hasil terjemahan.</p>
+      </div>
+      <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-card hover:-translate-y-0.5 transition">
+        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-sm">Salin Satu Sentuhan</h3>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Salin hasil prediksi ke clipboard secara instan dengan umpan balik notifikasi.</p>
+      </div>
+      <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-card hover:-translate-y-0.5 transition">
+        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-sm">Riwayat Lokal</h3>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Riwayat percakapan tersimpan otomatis di <code class="font-mono text-slate-700">localStorage</code> tanpa database eksternal.</p>
+      </div>
+      <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-card hover:-translate-y-0.5 transition">
+        <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-3">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-sm">Sampel Uji Terkurasi</h3>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Preset contoh kalimat siap klik untuk verifikasi cepat performa inferensi model.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 bg-white py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span class="font-semibold text-slate-700">JawaNMT Studio • Prototipe mT5-small</span>
+      <span>Flask 3.0 • PyTorch CUDA • SacreBLEU</span>
+    </div>
+  </footer>
+
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-lg"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
 
   <script>
     const PRESETS = [
@@ -376,33 +518,56 @@
 
     const sourceEl = document.getElementById("sourceText");
     const outputEl = document.getElementById("outputBox");
+    const skeletonEl = document.getElementById("outputSkeleton");
     const statusEl = document.getElementById("statusText");
     const latencyEl = document.getElementById("latencyText");
     const outputMetaEl = document.getElementById("outputMeta");
     const charEl = document.getElementById("charCount");
     const btnEl = document.getElementById("translateBtn");
-    const decodingEl = document.getElementById("decodingSelect");
+    const btnLabelEl = document.getElementById("btnLabel");
     const toastEl = document.getElementById("toast");
 
+    let decodingMode = "beam";
     let lastTranslation = "";
+    let toastTimer = null;
 
     function showToast(msg, isError = false) {
+      clearTimeout(toastTimer);
       toastEl.textContent = msg;
-      toastEl.className = `fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-white text-xs font-semibold shadow-lg ${isError ? "bg-rose-600" : "bg-emerald-600"}`;
-      setTimeout(() => toastEl.classList.add("hidden"), 2400);
+      toastEl.className = `fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-semibold shadow-lg ${isError ? "bg-rose-600" : "bg-emerald-600"}`;
+      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2400);
     }
 
     function updateCharCount() {
-      charEl.textContent = `${sourceEl.value.length} / 500 karakter`;
+      charEl.textContent = `${sourceEl.value.length}/500`;
     }
+
+    // Segmented decoding buttons
+    const modeBeam = document.getElementById("modeBeam");
+    const modeGreedy = document.getElementById("modeGreedy");
+    function setDecoding(mode) {
+      decodingMode = mode;
+      const active = "px-3 py-1 rounded-[10px] font-semibold bg-white text-blue-700 shadow-sm transition";
+      const idle = "px-3 py-1 rounded-[10px] font-medium text-slate-600 hover:text-slate-900 transition";
+      modeBeam.className = mode === "beam" ? active : idle;
+      modeGreedy.className = mode === "greedy" ? active : idle;
+    }
+    modeBeam.onclick = () => setDecoding("beam");
+    modeGreedy.onclick = () => setDecoding("greedy");
 
     // Presets
     const presetsEl = document.getElementById("presets");
     PRESETS.forEach((item) => {
       const card = document.createElement("button");
       card.type = "button";
-      card.className = "text-left p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 transition";
-      card.innerHTML = `<div class="text-[10px] font-bold tracking-wider text-blue-600 mb-1">${item.tag}</div><div class="text-xs text-slate-700">"${item.text}"</div>`;
+      card.className = "group text-left p-3.5 rounded-2xl border border-slate-200/90 bg-slate-50/50 hover:bg-white hover:border-blue-400 hover:shadow-card transition";
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10px] font-bold tracking-wider text-blue-600">${item.tag}</span>
+          <span class="text-[10px] text-slate-400 group-hover:text-blue-600 transition">Coba →</span>
+        </div>
+        <div class="text-xs text-slate-700 leading-relaxed">"${item.text}"</div>
+      `;
       card.onclick = () => {
         sourceEl.value = item.text;
         updateCharCount();
@@ -421,7 +586,7 @@
       document.getElementById("historyCount").textContent = items.length;
       const list = document.getElementById("historyList");
       if (!items.length) {
-        list.innerHTML = `<div class="text-slate-400">Belum ada riwayat terjemahan.</div>`;
+        list.innerHTML = `<div class="text-slate-400 col-span-2">Belum ada riwayat terjemahan.</div>`;
         return;
       }
       list.innerHTML = "";
@@ -429,7 +594,7 @@
         const row = document.createElement("button");
         row.type = "button";
         row.className = "w-full text-left p-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-300 transition";
-        row.innerHTML = `<div class="text-slate-500 truncate">ID: ${it.source}</div><div class="font-semibold text-slate-800 truncate">JV: ${it.translation}</div>`;
+        row.innerHTML = `<div class="text-slate-500 truncate">ID: ${it.source}</div><div class="font-semibold text-slate-800 truncate mt-0.5">JV: ${it.translation}</div>`;
         row.onclick = () => {
           sourceEl.value = it.source;
           outputEl.textContent = it.translation;
@@ -458,13 +623,16 @@
       const text = sourceEl.value.trim();
       if (!text) return;
       btnEl.disabled = true;
-      btnEl.textContent = "Menerjemahkan...";
-      statusEl.textContent = "Memproses inferensi model...";
+      btnLabelEl.textContent = "Menerjemahkan...";
+      statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-ping"></span> Memproses inferensi...`;
+      outputEl.classList.add("hidden");
+      skeletonEl.classList.remove("hidden");
+
       try {
         const res = await fetch("/api/translate", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text, decoding: decodingEl.value, num_beams: 3 })
+          body: JSON.stringify({ text, decoding: decodingMode, num_beams: 3 })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Gagal menerjemahkan");
@@ -472,18 +640,20 @@
         outputEl.textContent = data.translation;
         const words = data.translation ? data.translation.split(/\s+/).length : 0;
         outputMetaEl.textContent = `${words} kata • ${data.decoding.toUpperCase()}`;
-        statusEl.textContent = "Berhasil diterjemahkan";
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Berhasil diterjemahkan`;
         latencyEl.textContent = `${data.latency_ms} ms`;
         document.getElementById("footerDevice").textContent = data.device;
         saveHistory(text, data.translation);
         showToast("Berhasil diterjemahkan!");
       } catch (err) {
         outputEl.textContent = err.message;
-        statusEl.textContent = "Terjadi kesalahan";
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Terjadi kesalahan`;
         showToast(err.message, true);
       } finally {
+        skeletonEl.classList.add("hidden");
+        outputEl.classList.remove("hidden");
         btnEl.disabled = false;
-        btnEl.textContent = "Terjemahkan Sekarang →";
+        btnLabelEl.textContent = "Terjemahkan";
       }
     }
 
@@ -533,14 +703,14 @@
       let listening = false;
       rec.onstart = () => {
         listening = true;
-        micBtn.className = "inline-flex items-center justify-center w-8 h-7 rounded-lg bg-rose-600 text-white border border-rose-600 animate-pulse transition";
+        micBtn.className = "inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-600 text-white shadow-sm animate-pulse transition";
         micBtn.title = "Mendengarkan... klik untuk berhenti";
-        statusEl.textContent = "Mendengarkan suara...";
+        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span> Mendengarkan suara...`;
       };
       rec.onend = () => {
         listening = false;
-        micBtn.className = "inline-flex items-center justify-center w-8 h-7 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 border border-slate-200 transition";
-        micBtn.title = "Input suara Bahasa Indonesia (Speech-to-Text)";
+        micBtn.className = "inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 transition";
+        micBtn.title = "Input suara Bahasa Indonesia";
       };
       rec.onresult = (e) => {
         sourceEl.value = e.results[0][0].transcript;
@@ -550,28 +720,42 @@
       micBtn.onclick = () => (listening ? rec.stop() : rec.start());
     }
 
-    // Draw Loss Curve SVG from real metrics.json
+    // Smooth SVG Loss Curve with grid & gradient area
     function drawLossChart(history) {
       const svg = document.getElementById("lossSvg");
       if (!history || !history.length) return;
-      const W = 360, H = 155, padL = 32, padR = 12, padT = 14, padB = 22;
+      const W = 360, H = 160, padL = 34, padR = 14, padT = 18, padB = 24;
       const allVals = history.flatMap((h) => [h.train_loss, h.val_loss]);
-      const maxY = Math.max(...allVals) * 1.05;
-      const minY = Math.max(0, Math.min(...allVals) * 0.9);
+      const maxY = Math.ceil(Math.max(...allVals));
+      const minY = 0;
       const sx = (i) => padL + (i / Math.max(history.length - 1, 1)) * (W - padL - padR);
       const sy = (v) => padT + (1 - (v - minY) / Math.max(maxY - minY, 1e-6)) * (H - padT - padB);
-      const poly = (key) => history.map((h, i) => `${sx(i).toFixed(1)},${sy(h[key]).toFixed(1)}`).join(" ");
+      const pts = (key) => history.map((h, i) => `${sx(i).toFixed(1)},${sy(h[key]).toFixed(1)}`).join(" ");
+      const trainArea = `${padL},${H-padB} ${pts("train_loss")} ${W-padR},${H-padB}`;
+
+      let grid = "";
+      for (let g = 0; g <= 3; g++) {
+        const val = (maxY / 3) * g;
+        const y = sy(val).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
+                 <text x="${padL-6}" y="${+y+3}" font-size="9" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono">${val.toFixed(1)}</text>`;
+      }
 
       svg.innerHTML = `
-        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#cbd5e1" stroke-width="1"/>
-        <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#cbd5e1" stroke-width="1"/>
-        <polyline fill="none" stroke="#2563eb" stroke-width="2" points="${poly("train_loss")}"/>
-        <polyline fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" points="${poly("val_loss")}"/>
-        <text x="${padL+6}" y="${padT+8}" font-size="9" fill="#2563eb">● Train Loss</text>
-        <text x="${padL+76}" y="${padT+8}" font-size="9" fill="#10b981">-- Val Loss</text>
-        <text x="${W-padR}" y="${H-5}" font-size="9" text-anchor="end" fill="#64748b">Epoch 1–${history.length}</text>
-        <text x="4" y="${padT+6}" font-size="9" fill="#64748b">${maxY.toFixed(1)}</text>
-        <text x="4" y="${H-padB}" font-size="9" fill="#64748b">${minY.toFixed(1)}</text>
+        <defs>
+          <linearGradient id="trainGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        ${grid}
+        <polygon fill="url(#trainGrad)" points="${trainArea}"/>
+        <polyline fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" points="${pts("train_loss")}"/>
+        <polyline fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round" points="${pts("val_loss")}"/>
+        <circle cx="${padL+10}" cy="9" r="3" fill="#2563eb"/><text x="${padL+17}" y="12" font-size="9.5" fill="#334155" font-weight="600">Train Loss</text>
+        <circle cx="${padL+84}" cy="9" r="3" fill="#10b981"/><text x="${padL+91}" y="12" font-size="9.5" fill="#334155" font-weight="600">Val Loss</text>
+        <text x="${padL}" y="${H-6}" font-size="9" fill="#94a3b8" font-family="JetBrains Mono">E1</text>
+        <text x="${W-padR}" y="${H-6}" font-size="9" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono">E${history.length}</text>
       `;
     }
 

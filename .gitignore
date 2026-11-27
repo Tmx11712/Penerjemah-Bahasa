@@ -1,0 +1,8 @@
+.venv/
+.hf_cache/
+__pycache__/
+*.pyc
+model/jawanmt-mt5-small/
+data/indonesian_nusax/
+.DS_Store
+*.mp4

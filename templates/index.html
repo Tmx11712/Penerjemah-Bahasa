@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JawaNMT — Sistem Penerjemah Bahasa Indonesia ke Bahasa Jawa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+          JN
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+            JawaNMT
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-600 border border-blue-100">PROTOTIPE</span>
+          </div>
+          <div class="text-[11px] text-slate-500">mT5-small • Indonesia ke Bahasa Jawa</div>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+        <a href="#beranda" class="hover:text-blue-600 transition">Beranda</a>
+        <a href="#teknologi" class="hover:text-blue-600 transition">Teknologi</a>
+        <a href="#fitur" class="hover:text-blue-600 transition">Fitur</a>
+        <a href="#translasi" class="hover:text-blue-600 transition font-medium text-blue-600">Translasi Langsung</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span id="navStatus" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Model Siap
+        </span>
+        <a href="#translasi" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          Mulai Terjemahkan
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="beranda" class="bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 py-16 text-center">
+      <span class="inline-flex items-center gap-2 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+        Multilingual Neural Machine Translation (mT5 Seq2Seq)
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-5 leading-tight">
+        Penerjemahan Cerdas<br />
+        Bahasa Indonesia ke <span class="text-blue-600">Bahasa Jawa</span>
+      </h1>
+      <p class="max-w-2xl mx-auto text-slate-600 mt-4 text-base sm:text-lg">
+        Prototipe penerjemah berbasis kecerdasan buatan Sequence-to-Sequence (<code class="text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded text-sm">google/mt5-small</code>) dengan decoding Beam Search, evaluasi SacreBLEU, serta dukungan input suara (Speech-to-Text) &amp; sintesis suara.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
+        <a href="#translasi" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+          Coba Translasi Sekarang
+        </a>
+        <a href="#teknologi" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold border border-slate-300 transition">
+          Lihat Spesifikasi Model
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div class="text-2xl font-extrabold text-blue-600" id="statCorpus">1.000</div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">Pasang Kalimat</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div class="text-2xl font-extrabold text-blue-600">250.112</div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">SentencePiece Vocab</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div class="text-2xl font-extrabold text-blue-600">mT5-small</div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">Encoder-Decoder</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div class="text-2xl font-extrabold text-emerald-600" id="statBleu">—</div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">Skor SacreBLEU</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Teknologi & Spesifikasi -->
+  <section id="teknologi" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="text-center max-w-2xl mx-auto">
+      <div class="text-xs font-bold uppercase tracking-widest text-blue-600">Spesifikasi Arsitektur Model</div>
+      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Teknologi Deep Learning Sequence-to-Sequence</h2>
+      <p class="text-slate-600 text-sm mt-2">
+        Arsitektur Transformer multilingual yang di-fine-tune pada korpus paralel NusaX Indonesia–Jawa dengan Prefix Conditioning.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="text-xs font-bold text-blue-600 mb-2">01</div>
+        <h3 class="font-bold text-slate-900">Multilingual T5</h3>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Pre-trained <code class="text-slate-800">google/mt5-small</code> (~300M parameter) untuk representasi lintas bahasa Indonesia–Jawa.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="text-xs font-bold text-blue-600 mb-2">02</div>
+        <h3 class="font-bold text-slate-900">Prefix Conditioning</h3>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Prompt <code class="text-slate-800">translate id to jv:</code> yang mudah diperluas ke bahasa daerah lain seperti Bahasa Aceh.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="text-xs font-bold text-blue-600 mb-2">03</div>
+        <h3 class="font-bold text-slate-900">SentencePiece Tokenizer</h3>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Subword vocabulary 250.112 token dengan panjang maksimum 64 token untuk meminimalkan Out-of-Vocabulary.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="text-xs font-bold text-blue-600 mb-2">04</div>
+        <h3 class="font-bold text-slate-900">Adafactor Optimizer</h3>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Efisien memori VRAM dengan LR 1e-3, gradient accumulation, clipping 1.0, dan presisi BF16.</p>
+      </div>
+    </div>
+
+    <!-- Checkpoint Spec + Loss Curve -->
+    <div class="grid lg:grid-cols-12 gap-5 mt-6">
+      <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6">
+        <h3 class="font-bold text-slate-900 text-base mb-4">Spesifikasi Teknis Checkpoint Model</h3>
+        <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-xs">
+          <div class="flex justify-between py-2 border-b border-slate-100">
+            <span class="text-slate-500">Model Architecture</span>
+            <span class="font-mono font-semibold text-slate-800">MT5ForConditionalGeneration</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-100">
+            <span class="text-slate-500">Base Pretrained</span>
+            <span class="font-mono font-semibold text-blue-700">google/mt5-small</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-100">
+            <span class="text-slate-500">Encoder / Decoder</span>
+            <span class="font-semibold text-slate-800">8 / 8 Layers</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-100">
+            <span class="text-slate-500">Attention Heads / d_model</span>
+            <span class="font-semibold text-slate-800">6 Heads / 512</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-100">
+            <span class="text-slate-500">Split Data (80:10:10)</span>
+            <span class="font-semibold text-slate-800" id="specSplit">800 / 100 / 100</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-100">
+            <span class="text-slate-500">Akselerator Training</span>
+            <span class="font-semibold text-slate-800" id="specDevice">—</span>
+          </div>
+        </div>
+
+        <div class="mt-5 p-4 rounded-xl bg-blue-50/70 border border-blue-100 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Evaluasi Kuantitatif Test Set</div>
+            <div class="text-xs text-slate-600 mt-0.5">Beam Search (3 beams, repetition penalty 1.3, no-repeat 2-gram)</div>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl font-extrabold text-blue-700" id="specBleu">—</div>
+            <div class="text-[11px] text-slate-500">SacreBLEU</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-bold text-slate-900 text-base">Kurva Konvergensi Loss</h3>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Konvergen</span>
+        </div>
+        <p class="text-xs text-slate-500 mb-3">Cross-Entropy Loss (Train vs Validation) per epoch.</p>
+        <div class="flex-1 flex items-center justify-center bg-slate-50 border border-slate-100 rounded-xl p-2 min-h-[170px]">
+          <svg id="lossSvg" viewBox="0 0 360 155" class="w-full h-40"></svg>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mt-3 text-xs">
+          <div class="bg-slate-50 rounded-lg p-2 text-center border border-slate-100">
+            <div class="text-slate-500 text-[10px]">Train Awal</div>
+            <div class="font-mono font-bold text-slate-800" id="lossStart">—</div>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-2 text-center border border-slate-100">
+            <div class="text-slate-500 text-[10px]">Train Akhir</div>
+            <div class="font-mono font-bold text-blue-600" id="lossEnd">—</div>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-2 text-center border border-slate-100">
+            <div class="text-slate-500 text-[10px]">Best Val Loss</div>
+            <div class="font-mono font-bold text-emerald-600" id="lossBest">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fitur -->
+  <section id="fitur" class="bg-white border-y border-slate-200/80 py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-xs font-bold uppercase tracking-widest text-blue-600">Fitur-Fitur Utama</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Dirancang untuk Kebutuhan Komprehensif</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
+          <h3 class="font-bold text-slate-900">Translasi NMT Langsung</h3>
+          <p class="text-xs text-slate-600 mt-1">Menerjemahkan kalimat Bahasa Indonesia ke Bahasa Jawa secara neural melalui endpoint <code class="text-blue-700">/api/translate</code>.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
+          <h3 class="font-bold text-slate-900">Decoding Fleksibel</h3>
+          <p class="text-xs text-slate-600 mt-1">Pilih antara <strong>Beam Search</strong> (kualitas tata bahasa optimal) atau <strong>Greedy Search</strong> (latensi tercepat).</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
+          <h3 class="font-bold text-slate-900">Input Suara (STT) &amp; TTS</h3>
+          <p class="text-xs text-slate-600 mt-1">Rekam suara Bahasa Indonesia langsung via Web Speech API dan dengarkan hasil bacaan suara.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
+          <h3 class="font-bold text-slate-900">Salin Cepat Satu Sentuhan</h3>
+          <p class="text-xs text-slate-600 mt-1">Hasil terjemahan dapat langsung disalin ke clipboard dengan notifikasi instan.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
+          <h3 class="font-bold text-slate-900">Riwayat Lokal</h3>
+          <p class="text-xs text-slate-600 mt-1">Menyimpan histori terjemahan secara lokal di browser untuk akses ulang kapan saja.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60">
+          <h3 class="font-bold text-slate-900">Bank Sampel Terkurasi</h3>
+          <p class="text-xs text-slate-600 mt-1">Preset contoh kalimat siap klik untuk menguji kualitas terjemahan secara instan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workspace Inferensi Langsung -->
+  <section id="translasi" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+        Workspace Inferensi Langsung
+      </span>
+      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Area Prediksi &amp; Penerjemahan Model</h2>
+      <p class="text-slate-600 text-sm mt-1">
+        Ketik atau ucapkan kalimat Bahasa Indonesia untuk diterjemahkan ke Bahasa Jawa oleh model mT5-small.
+      </p>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden">
+      <!-- Toolbar -->
+      <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl">
+          Indonesia → Jawa (Umum / NusaX)
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-slate-600">
+            <span>Decoding:</span>
+            <select id="decodingSelect" class="font-semibold text-slate-800 focus:outline-none bg-transparent">
+              <option value="beam" selected>Beam Search (3)</option>
+              <option value="greedy">Greedy Search</option>
+            </select>
+          </label>
+          <button id="historyToggle" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium transition">
+            Riwayat (<span id="historyCount">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- History Drawer -->
+      <div id="historyPanel" class="hidden px-5 py-4 bg-blue-50/40 border-b border-slate-200">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Riwayat Translasi Lokal</span>
+          <button id="clearHistoryBtn" type="button" class="text-xs text-rose-600 hover:underline">Hapus Semua</button>
+        </div>
+        <div id="historyList" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+      </div>
+
+      <!-- Sample Cards -->
+      <div class="px-5 pt-5">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+          Pilih Sampel Uji Terkurasi (Klik untuk langsung terjemahkan)
+        </div>
+        <div id="presets" class="grid md:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 2-Column Translator -->
+      <div class="grid lg:grid-cols-2 gap-5 p-5">
+        <!-- Input -->
+        <div class="flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <label for="sourceText" class="text-xs font-bold uppercase tracking-wider text-slate-600">
+              Teks Bahasa Indonesia
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button id="micBtn" type="button" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-medium transition">
+                <span id="micDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+                <span id="micLabel">Suara (STT)</span>
+              </button>
+              <button id="pasteBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Tempel</button>
+              <button id="clearBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Bersihkan</button>
+            </div>
+          </div>
+
+          <textarea
+            id="sourceText"
+            rows="6"
+            maxlength="500"
+            placeholder="Ketik atau ucapkan kalimat Bahasa Indonesia di sini... Contoh: Makanannya enak banget dan harganya murah."
+            class="w-full flex-1 rounded-2xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none p-4 text-sm text-slate-800 placeholder-slate-400 resize-none"
+          ></textarea>
+
+          <div class="flex items-center justify-between mt-3">
+            <span class="text-xs text-slate-500">
+              <span id="charCount">0 / 500 karakter</span> • <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[10px]">Ctrl+Enter</kbd>
+            </span>
+            <button
+              id="translateBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-sm font-semibold shadow-sm transition"
+            >
+              Terjemahkan Sekarang →
+            </button>
+          </div>
+        </div>
+
+        <!-- Output -->
+        <div class="flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">
+              Hasil Terjemahan Model
+            </span>
+            <span id="outputMeta" class="text-xs text-slate-500"></span>
+          </div>
+
+          <div class="flex-1 rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between min-h-[185px]">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-600 text-white">
+                  Bahasa Jawa
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button id="ttsBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 transition">Dengarkan</button>
+                  <button id="copyBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 transition">Salin</button>
+                </div>
+              </div>
+              <div id="outputBox" class="text-base font-medium text-slate-900 whitespace-pre-wrap leading-relaxed">
+                <span class="text-slate-400 font-normal text-sm">Hasil terjemahan akan tampil di sini setelah Anda menekan tombol "Terjemahkan Sekarang".</span>
+              </div>
+            </div>
+            <div class="pt-3 mt-4 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
+              <span id="statusText">Siap menerima masukan</span>
+              <span id="latencyText"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer bar -->
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>Model: <strong class="text-slate-700">mT5-small Seq2Seq</strong> • Checkpoint: <code class="text-blue-700" id="footerCkpt">model/jawanmt-mt5-small</code></span>
+        <span>Akselerasi Komputasi: <strong class="text-slate-700" id="footerDevice">—</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    const PRESETS = [
+      { tag: "KULINER & ULASAN", text: "Makanannya enak banget dan harganya murah." },
+      { tag: "PELAYANAN", text: "Pelayanan di restoran ini sangat ramah dan cepat." },
+      { tag: "SEHARI-HARI", text: "Ibu sudah pernah bekerja di perusahaan ini." }
+    ];
+    const HISTORY_KEY = "jawanmt_history_v1";
+
+    const sourceEl = document.getElementById("sourceText");
+    const outputEl = document.getElementById("outputBox");
+    const statusEl = document.getElementById("statusText");
+    const latencyEl = document.getElementById("latencyText");
+    const outputMetaEl = document.getElementById("outputMeta");
+    const charEl = document.getElementById("charCount");
+    const btnEl = document.getElementById("translateBtn");
+    const decodingEl = document.getElementById("decodingSelect");
+    const toastEl = document.getElementById("toast");
+
+    let lastTranslation = "";
+
+    function showToast(msg, isError = false) {
+      toastEl.textContent = msg;
+      toastEl.className = `fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-white text-xs font-semibold shadow-lg ${isError ? "bg-rose-600" : "bg-emerald-600"}`;
+      setTimeout(() => toastEl.classList.add("hidden"), 2400);
+    }
+
+    function updateCharCount() {
+      charEl.textContent = `${sourceEl.value.length} / 500 karakter`;
+    }
+
+    // Presets
+    const presetsEl = document.getElementById("presets");
+    PRESETS.forEach((item) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "text-left p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 transition";
+      card.innerHTML = `<div class="text-[10px] font-bold tracking-wider text-blue-600 mb-1">${item.tag}</div><div class="text-xs text-slate-700">"${item.text}"</div>`;
+      card.onclick = () => {
+        sourceEl.value = item.text;
+        updateCharCount();
+        runTranslate();
+      };
+      presetsEl.appendChild(card);
+    });
+
+    // Local History
+    function loadHistory() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function renderHistory() {
+      const items = loadHistory();
+      document.getElementById("historyCount").textContent = items.length;
+      const list = document.getElementById("historyList");
+      if (!items.length) {
+        list.innerHTML = `<div class="text-slate-400">Belum ada riwayat terjemahan.</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      items.forEach((it) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "w-full text-left p-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-300 transition";
+        row.innerHTML = `<div class="text-slate-500 truncate">ID: ${it.source}</div><div class="font-semibold text-slate-800 truncate">JV: ${it.translation}</div>`;
+        row.onclick = () => {
+          sourceEl.value = it.source;
+          outputEl.textContent = it.translation;
+          lastTranslation = it.translation;
+          updateCharCount();
+        };
+        list.appendChild(row);
+      });
+    }
+    function saveHistory(source, translation) {
+      const items = loadHistory().filter((x) => x.source !== source);
+      items.unshift({ source, translation });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, 15)));
+      renderHistory();
+    }
+    document.getElementById("historyToggle").onclick = () =>
+      document.getElementById("historyPanel").classList.toggle("hidden");
+    document.getElementById("clearHistoryBtn").onclick = () => {
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+    };
+    renderHistory();
+
+    // Translate
+    async function runTranslate() {
+      const text = sourceEl.value.trim();
+      if (!text) return;
+      btnEl.disabled = true;
+      btnEl.textContent = "Menerjemahkan...";
+      statusEl.textContent = "Memproses inferensi model...";
+      try {
+        const res = await fetch("/api/translate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, decoding: decodingEl.value, num_beams: 3 })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Gagal menerjemahkan");
+        lastTranslation = data.translation;
+        outputEl.textContent = data.translation;
+        const words = data.translation ? data.translation.split(/\s+/).length : 0;
+        outputMetaEl.textContent = `${words} kata • ${data.decoding.toUpperCase()}`;
+        statusEl.textContent = "Berhasil diterjemahkan";
+        latencyEl.textContent = `${data.latency_ms} ms`;
+        document.getElementById("footerDevice").textContent = data.device;
+        saveHistory(text, data.translation);
+        showToast("Berhasil diterjemahkan!");
+      } catch (err) {
+        outputEl.textContent = err.message;
+        statusEl.textContent = "Terjadi kesalahan";
+        showToast(err.message, true);
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = "Terjemahkan Sekarang →";
+      }
+    }
+
+    sourceEl.addEventListener("input", updateCharCount);
+    btnEl.addEventListener("click", runTranslate);
+    sourceEl.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") runTranslate();
+    });
+
+    document.getElementById("clearBtn").onclick = () => {
+      sourceEl.value = "";
+      updateCharCount();
+      sourceEl.focus();
+    };
+    document.getElementById("pasteBtn").onclick = async () => {
+      try {
+        sourceEl.value = (await navigator.clipboard.readText()).slice(0, 500);
+        updateCharCount();
+      } catch {
+        showToast("Izin clipboard ditolak browser", true);
+      }
+    };
+    document.getElementById("copyBtn").onclick = async () => {
+      if (!lastTranslation) return;
+      await navigator.clipboard.writeText(lastTranslation);
+      showToast("Hasil terjemahan disalin!");
+    };
+    document.getElementById("ttsBtn").onclick = () => {
+      if (!lastTranslation || !("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(lastTranslation);
+      u.lang = "id-ID";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    };
+
+    // Speech-to-Text (Web Speech API, id-ID)
+    const micBtn = document.getElementById("micBtn");
+    const micDot = document.getElementById("micDot");
+    const micLabel = document.getElementById("micLabel");
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      micBtn.disabled = true;
+      micBtn.classList.add("opacity-40");
+      micLabel.textContent = "STT tidak didukung";
+    } else {
+      const rec = new SpeechRec();
+      rec.lang = "id-ID";
+      rec.interimResults = false;
+      let listening = false;
+      rec.onstart = () => {
+        listening = true;
+        micDot.className = "w-2 h-2 rounded-full bg-rose-600 animate-ping";
+        micLabel.textContent = "Mendengarkan...";
+      };
+      rec.onend = () => {
+        listening = false;
+        micDot.className = "w-2 h-2 rounded-full bg-rose-500";
+        micLabel.textContent = "Suara (STT)";
+      };
+      rec.onresult = (e) => {
+        sourceEl.value = e.results[0][0].transcript;
+        updateCharCount();
+        runTranslate();
+      };
+      micBtn.onclick = () => (listening ? rec.stop() : rec.start());
+    }
+
+    // Draw Loss Curve SVG from real metrics.json
+    function drawLossChart(history) {
+      const svg = document.getElementById("lossSvg");
+      if (!history || !history.length) return;
+      const W = 360, H = 155, padL = 32, padR = 12, padT = 14, padB = 22;
+      const allVals = history.flatMap((h) => [h.train_loss, h.val_loss]);
+      const maxY = Math.max(...allVals) * 1.05;
+      const minY = Math.max(0, Math.min(...allVals) * 0.9);
+      const sx = (i) => padL + (i / Math.max(history.length - 1, 1)) * (W - padL - padR);
+      const sy = (v) => padT + (1 - (v - minY) / Math.max(maxY - minY, 1e-6)) * (H - padT - padB);
+      const poly = (key) => history.map((h, i) => `${sx(i).toFixed(1)},${sy(h[key]).toFixed(1)}`).join(" ");
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#cbd5e1" stroke-width="1"/>
+        <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#cbd5e1" stroke-width="1"/>
+        <polyline fill="none" stroke="#2563eb" stroke-width="2" points="${poly("train_loss")}"/>
+        <polyline fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" points="${poly("val_loss")}"/>
+        <text x="${padL+6}" y="${padT+8}" font-size="9" fill="#2563eb">● Train Loss</text>
+        <text x="${padL+76}" y="${padT+8}" font-size="9" fill="#10b981">-- Val Loss</text>
+        <text x="${W-padR}" y="${H-5}" font-size="9" text-anchor="end" fill="#64748b">Epoch 1–${history.length}</text>
+        <text x="4" y="${padT+6}" font-size="9" fill="#64748b">${maxY.toFixed(1)}</text>
+        <text x="4" y="${H-padB}" font-size="9" fill="#64748b">${minY.toFixed(1)}</text>
+      `;
+    }
+
+    // Load real training metrics
+    fetch("/api/metrics")
+      .then((r) => r.json())
+      .then((m) => {
+        if (m.sacrebleu !== undefined) {
+          document.getElementById("statBleu").textContent = m.sacrebleu;
+          document.getElementById("specBleu").textContent = m.sacrebleu;
+        }
+        if (m.dataset_pairs) {
+          document.getElementById("statCorpus").textContent = m.dataset_pairs.total.toLocaleString("id-ID");
+          document.getElementById("specSplit").textContent = `${m.dataset_pairs.train} / ${m.dataset_pairs.val} / ${m.dataset_pairs.test}`;
+        }
+        if (m.device) {
+          document.getElementById("specDevice").textContent = m.device;
+          document.getElementById("footerDevice").textContent = m.device;
+        }
+        if (m.checkpoint) {
+          document.getElementById("footerCkpt").textContent = m.checkpoint;
+        }
+        if (m.history && m.history.length) {
+          document.getElementById("lossStart").textContent = m.history[0].train_loss.toFixed(2);
+          document.getElementById("lossEnd").textContent = m.history[m.history.length - 1].train_loss.toFixed(2);
+          document.getElementById("lossBest").textContent = m.best_val_loss.toFixed(2);
+          drawLossChart(m.history);
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
